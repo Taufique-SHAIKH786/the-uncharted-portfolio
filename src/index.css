@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --obsidian: #08090B;
+    --charcoal: #111317;
+    --graphite: #1C1F25;
+    --gunmetal: #2E333B;
+    --chrome: #8E95A0;
+    --platinum: #C7CCD2;
+    --ivory: #F4F1EA;
+  }
+
+  html {
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Metallic Chrome Text Gradient */
+.text-chrome {
+  background: linear-gradient(135deg, #ffffff 0%, #c7ccd2 42%, #7d8590 70%, #f4f1ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-stroke-platinum {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(199, 204, 210, 0.24);
+}
+
+/* Luxury Monochromatic Glass & Metallic Surfaces */
+.obsidian-glass {
+  background: linear-gradient(145deg, rgba(19, 22, 27, 0.72) 0%, rgba(8, 9, 11, 0.82) 100%);
+  backdrop-filter: blur(18px) saturate(110%);
+  -webkit-backdrop-filter: blur(18px) saturate(110%);
+  border: 1px solid rgba(199, 204, 210, 0.14);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.obsidian-glass-hover {
+  transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.obsidian-glass-hover:hover {
+  border-color: rgba(244, 241, 234, 0.38);
+  box-shadow:
+    0 32px 72px -24px rgba(0, 0, 0, 0.95),
+    0 0 32px -12px rgba(199, 204, 210, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Architectural Geometric Shadow Beam */
+.architectural-beam {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(199, 204, 210, 0.02) 30%,
+    rgba(8, 9, 11, 0.65) 68%,
+    rgba(8, 9, 11, 0.92) 100%
+  );
+}
+
+/* Custom sleek platinum scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #454B53, #C7CCD2, #454B53);
+  border-radius: 9999px;
+}
+
+/* Custom Cursor on fine pointers */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+/* Cinematic Letterbox Bars in CINEMATIC mode */
+.letterbox-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 0px;
+  background: #040506;
+  z-index: 35;
+  pointer-events: none;
+  transition: height 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+body[data-mode="cinematic"] .letterbox-bar {
+  height: 52px;
+}
+
+@media (max-width: 768px) {
+  body[data-mode="cinematic"] .letterbox-bar {
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
